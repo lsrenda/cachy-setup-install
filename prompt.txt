@@ -1,0 +1,64 @@
+Read this whole repo before writing anything, including the Omarchy defaults,
+my .conf and .lua Hyprland files, and REPLACEMENTS_AND_REQUIREMENTS.md.
+
+TARGET MACHINE
+Fresh CachyOS install, GRUB, no desktop environment, Latin American keyboard
+(latam). I want to clone this repo there and run ONE command:
+    ./install.sh
+
+GOAL
+A standalone Hyprland setup that does not depend on any omarchy-* program or
+path.
+
+1. INSTALL SCRIPT (install.sh)
+- Install: hyprland, hyprpaper, swaync, kitty, stow, waybar, fuzzel, walker,
+  elephant and the elephant providers the menu needs.
+- Also install what these need to work (portals, polkit agent, pipewire,
+  fonts, hyprlock, hypridle, etc.). Show me that list with one reason each.
+- Use pacman for repo packages and paru for AUR ones. Verify every package
+  name and where it comes from; don't assume.
+- Deploy my dotfiles with stow. Run a dry run first (stow -n -v), and back up
+  conflicting files with a timestamp. Never delete or use --adopt.
+- Safe to run twice, `set -euo pipefail`, no running the whole script as root.
+- Add a --dry-run flag.
+
+2. HYPRLAND CONFIG
+- My folder mixes .conf and .lua. Check which one the current Hyprland loads,
+  tell me, and use a single entry point. Don't delete the other files.
+- Defaults live as real files in ~/.config/hypr/defaults and load before my
+  own files. Banners and comments must not contain the word "Omarchy".
+- Replace or remove every omarchy-* call, including the ones in my own
+  autostart and bindings.
+
+3. THEMES
+- Keep compatibility with the Omarchy theme format, so a downloaded theme
+  works unchanged. Study how the defaults here define and apply themes.
+- Themes live in ~/themes/<name>/, with ~/themes/current pointing to the
+  active one. Nothing reads from Omarchy's directories.
+- Write a theme-set script that generates or links the colors for Hyprland,
+  hyprlock, waybar, kitty, swaync, fuzzel and walker, sets the wallpaper in
+  hyprpaper, and reloads each one.
+- Missing files in a theme must fall back cleanly, not break the session.
+
+4. WALKER MENU (simplified version of Omarchy's)
+Check the current Walker and elephant docs for the menu format first.
+Entries:
+- Apps: installed applications
+- Update: system (pacman + AUR), dotfiles (git pull + restow)
+- System: lock, suspend, logout, reboot, shutdown
+- Install: search and install repo/AUR packages
+- Remove: search and uninstall packages
+- Setup: open in nvim (inside kitty) the dotfiles folder, the defaults folder,
+  and the Hyprland, waybar, walker and theme configs; also a theme picker
+Install, Remove and Update run in a kitty window that stays open, and always
+ask for confirmation. Bind the menu to SUPER+ALT+SPACE, and check it doesn't
+clash with existing binds. Add neovim to the packages.
+
+5. copy the screenshot script
+
+HOW TO WORK
+- First give me a short plan and any questions. Wait for my OK.
+- Then write the files into this repo. Don't install anything on the current
+  machine.
+- Finish with: the clone + run command, what you couldn't verify, and how to
+  recover from a TTY if Hyprland doesn't start.
