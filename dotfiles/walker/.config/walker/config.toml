@@ -1,0 +1,13 @@
+[general]
+terminal = "kitty"
+
+[providers]
+list = [
+    "desktopapplications",
+    "windows",
+    "archlinuxpkgs",
+    "clipboard",
+    "calc",
+    "files",
+    "menus"
+]
