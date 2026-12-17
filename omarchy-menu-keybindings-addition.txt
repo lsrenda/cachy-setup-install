@@ -1,0 +1,3 @@
+# Standalone Hyprland Setup Keybinding Addition
+# Add this to ~/.config/hypr/bindings.lua or bindings.conf:
+# bindd = SUPER ALT, SPACE, Standalone Menu, exec, standalone-menu

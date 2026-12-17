@@ -24,7 +24,7 @@ path.
 
 2. HYPRLAND CONFIG
 - My folder mixes .conf and .lua. Check which one the current Hyprland loads,
-  tell me, and use a single entry point. Don't delete the other files.
+  tell me, and use a single entry point. Delete the conf.
 - Defaults live as real files in ~/.config/hypr/defaults and load before my
   own files. Banners and comments must not contain the word "Omarchy".
 - Replace or remove every omarchy-* call, including the ones in my own
