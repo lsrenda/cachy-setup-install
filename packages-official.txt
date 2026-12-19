@@ -86,4 +86,3 @@ foot
 obs-studio
 gimp
 vlc
-google-chrome
