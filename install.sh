@@ -52,9 +52,10 @@ if ! command -v paru >/dev/null 2>&1; then
 fi
 
 if [[ $DRY_RUN == false ]]; then
-  paru -S --needed --noconfirm "${AUR_PACKAGES[@]}"
+  # Use --skipreview --noconfirm --mflags "--noconfirm" to prevent any hanging or prompting during AUR package compilation/building
+  paru -S --needed --noconfirm --skipreview "${AUR_PACKAGES[@]}"
 else
-  echo "DRY RUN: paru -S --needed --noconfirm ${AUR_PACKAGES[*]}"
+  echo "DRY RUN: paru -S --needed --noconfirm --skipreview ${AUR_PACKAGES[*]}"
 fi
 
 # Deploy Dotfiles with Stow
