@@ -1,7 +1,8 @@
-include "%H/.local/share/omarchy/default/xcompose"
+include "/usr/share/omarchy/default/xcompose"
 
 # Identification
-<Multi_key> <space> <n> : "luchho"
+<Multi_key> <space> <n> : "lsrenda"
 <Multi_key> <space> <-> : "~"
 <Multi_key> <space> <g> : "Lucciano"
 <Multi_key> <space> <7> : "|"
+<Multi_key> <space> <e> : "luciano.s.renda@gmail.com"

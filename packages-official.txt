@@ -1,13 +1,10 @@
 hyprland
-hyprpaper
-hyprlock
 hypridle
 waybar
 swaync
 kitty
 stow
 fuzzel
-walker
 neovim
 git
 grim
@@ -58,7 +55,6 @@ ninja
 pkgconf
 python
 python-pip
-nodejs
 npm
 cargo
 go
