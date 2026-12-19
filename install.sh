@@ -33,7 +33,7 @@ readarray -t AUR_PACKAGES < <(grep -v '^\s*#' "$AUR_PKGS_FILE" | grep -v '^\s*$'
 
 echo "--- Installing Repository Packages via Pacman ---"
 if [[ $DRY_RUN == false ]]; then
-  sudo pacman -S --needed --noconfirm --noprogressbar --quiet "${REPO_PACKAGES[@]}"
+  sudo pacman -S --needed --noconfirm "${REPO_PACKAGES[@]}"
 else
   echo "DRY RUN: sudo pacman -S --needed --noconfirm ${REPO_PACKAGES[*]}"
 fi
@@ -52,7 +52,7 @@ if ! command -v paru >/dev/null 2>&1; then
 fi
 
 if [[ $DRY_RUN == false ]]; then
-  paru -S --needed --noconfirm --noprogressbar --quiet "${AUR_PACKAGES[@]}"
+  paru -S --needed --noconfirm "${AUR_PACKAGES[@]}"
 else
   echo "DRY RUN: paru -S --needed --noconfirm ${AUR_PACKAGES[*]}"
 fi
