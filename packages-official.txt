@@ -79,3 +79,11 @@ vim
 firefox
 chromium
 obsidian
+yazi
+helix
+alacritty
+foot
+obs-studio
+gimp
+vlc
+google-chrome
