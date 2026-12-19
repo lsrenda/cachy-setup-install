@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -e
+
+THEMES_DIR="${HOME}/themes"
+CURRENT_SYMLINK="${THEMES_DIR}/current"
+
+# If no theme specified, default to 'default' or list available
+THEME_NAME="${1:-default}"
+THEME_DIR="${THEMES_DIR}/.themes/${THEME_NAME}"
+
+if [ ! -d "$THEME_DIR" ]; then
+    echo "Error: Theme '$THEME_NAME' not found in $THEMES_DIR/.themes/" >&2
+    exit 1
+fi
+
+echo "Setting theme to: $THEME_NAME"
+
+# Update ~/themes/current symlink
+ln -sfn "$THEME_DIR" "$CURRENT_SYMLINK"
+
+# Reload waybar
+if command -v waybar &>/dev/null; then
+    pkill -SIGUSR2 waybar || {
+        pkill waybar && waybar &>/dev/null &
+    }
+fi
+
+echo "Theme set successfully!"

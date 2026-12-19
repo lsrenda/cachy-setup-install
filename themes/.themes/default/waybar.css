@@ -1,0 +1,17 @@
+/* Waybar Default Theme */
+@define-color background #1e1e2e;
+@define-color foreground #cdd6f4;
+@define-color accent #89b4fa;
+@define-color border #45475a;
+@define-color error #f38ba8;
+@define-color warning #f9e2af;
+@define-color success #a6e3a1;
+
+* {
+    color: @foreground;
+}
+
+window#waybar {
+    background: rgba(30, 30, 46, 0.85);
+    border-bottom: 2px solid @accent;
+}
