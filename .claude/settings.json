@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(luac -p:*)",
+      "Bash(scripts/verify-hypr.sh:*)",
+      "Bash(hyprctl configerrors:*)",
+      "Bash(hyprctl reload:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Bash(sudo:*)",
+      "Bash(rm -rf:*)",
+      "Bash(hyprctl dispatch exit:*)",
+      "Bash(stow:*)",
+      "Edit(**/*.conf)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/check-lua.sh" }
+        ]
+      }
+    ]
+  }
+}
