@@ -60,7 +60,7 @@ fi
 
 # Deploy Dotfiles with Stow
 echo "--- Deploying Dotfiles with Stow ---"
-DOTFILES_DIR="$SCRIPT_DIR/dotfiles"
+DOTFILES_DIR="$SCRIPT_DIR"
 cd "$DOTFILES_DIR"
 
 COMPONENTS=(hypr kitty walker waybar swaync nvim zshrc bashrc fastfetch starship swayosd xcompose)
