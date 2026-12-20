@@ -3,6 +3,9 @@
 -- Loaded natively by Hyprland 0.55+ without legacy hyprlang parser or lua-lgi
 -- ==============================================================================
 
+-- Load oma defaults
+pcall(dofile, os.getenv("HOME") .. "/.config/hypr/oma.lua")
+
 -- Load defaults from ~/.config/hypr/defaults/
 dofile(os.getenv("HOME") .. "/.config/hypr/defaults/autostart.lua")
 dofile(os.getenv("HOME") .. "/.config/hypr/defaults/looknfeel.lua")
