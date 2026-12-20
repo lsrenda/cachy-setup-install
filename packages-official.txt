@@ -62,7 +62,6 @@ lua
 sqlite
 postgresql
 redis
-docker
 networkmanager
 bluez
 bluez-utils
@@ -78,11 +77,5 @@ nano
 vim
 firefox
 chromium
-obsidian
 yazi
 helix
-alacritty
-foot
-obs-studio
-gimp
-vlc
