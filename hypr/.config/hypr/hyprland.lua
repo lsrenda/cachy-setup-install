@@ -4,7 +4,7 @@
 -- ==============================================================================
 
 -- Load oma defaults
-pcall(dofile, os.getenv("HOME") .. "/.config/hypr/oma.lua")
+pcall(dofile, os.getenv("HOME") .. "/.config/hypr/oma/omarchy.lua")
 
 -- Load defaults from ~/.config/hypr/defaults/
 dofile(os.getenv("HOME") .. "/.config/hypr/defaults/autostart.lua")
