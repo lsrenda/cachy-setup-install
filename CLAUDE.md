@@ -24,3 +24,14 @@ Hyprland config: `dotfiles/hypr/.config/hypr/` (GNU stow package `dotfiles/hypr`
 - Do not install packages, run `stow`, or use `sudo` without asking.
 - Never run `hyprctl dispatch exit` or anything that kills the session.
 - If unsure about an option name, a dispatcher or a path: say so and ask. A short question beats a wrong guess.
+
+Goal: make this repo install and run Hyprland with zero Omarchy installed. Scope: install.sh, scripts/, and dotfiles/hypr/.config/hypr/.
+
+Rules:
+
+Nothing may source, call, or clone anything from Omarchy (omarchy-* binaries, ~/.local/share/omarchy, Omarchy's repo). Grep for them, including in install.sh, and replace each with a self-contained equivalent tracked in this repo.
+The source of truth for defaults is omarchy_defaults.lua. Do not recreate defaults from memory.
+Step 1, read-only: write MISSING.md listing every binding, window rule, layer rule, env var, autostart entry, animation and monitor setting in omarchy_defaults.lua that is not active in the final loaded config, and every remaining Omarchy reference with file and line. Stop there and wait for my approval.
+Step 2: fix in groups (installer, scripts, bindings, rules, env/autostart, looknfeel). After each group, run scripts/verify-hypr.sh. If it fails, stop and report.
+Extend verify-hypr.sh to fail on any non-comment omarchy reference outside omarchy_defaults.lua, and on any default that is missing from the loaded config.
+Finish with a list of anything you could not replicate and why. Do not mark anything done that is not verified.
